@@ -45,6 +45,12 @@ In the repo on GitHub, go to **Settings > Pages**. Under **Build and
 deployment**, choose **Deploy from a branch**, then select `main` and
 `/ (root)`. The site appears at `https://<user>.github.io/<repo>/`.
 
+### After changing CSS or JavaScript
+
+Browsers keep saved copies of these files. Raise the `?v=` number on the
+stylesheet and script links in `index.html` and `memory-match/index.html` so
+players get the new versions together.
+
 ## Add another game
 
 1. Create a folder for it with its own `index.html`.
