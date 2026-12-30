@@ -6,7 +6,7 @@
   const DEFAULT_PAIRS = 3;         // level used on the first visit
   const LOOK_TIME = 1400;          // ms a mismatched pair stays visible
   const MATCH_TIME = 900;          // ms a matched pair shows before it bursts
-  const CONFETTI_PIECES = 36;      // pieces of confetti per card
+  const CONFETTI_PIECES = 72;      // pieces of confetti per card
   const MIN_BAR_SEGMENTS = 6;      // room on each side of zero; grows if needed
   // ---------------------------------------------------------------------
 
