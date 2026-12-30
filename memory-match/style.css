@@ -214,6 +214,26 @@ body {
   animation: wobble 0.45s ease-in-out 0.35s;
 }
 
+/* Hidden cards keep their place on the board */
+.card.gone {
+  visibility: hidden;
+  opacity: 0;
+  animation: dissolve 0.45s ease-out;
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.piece {
+  position: absolute;
+  border-radius: 20%;
+}
+
 .message {
   max-width: 28ch;
   font-size: 1.3rem;
@@ -258,6 +278,11 @@ body {
 
 @keyframes fill {
   from { transform: scaleX(0); }
+}
+
+@keyframes dissolve {
+  from { visibility: visible; opacity: 1; }
+  to { visibility: visible; opacity: 0; transform: scale(1.25); filter: blur(8px); }
 }
 
 @keyframes hop {

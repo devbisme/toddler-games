@@ -5,6 +5,8 @@
   const LEVELS = [2, 3, 6, 8];     // pairs of cards in each level
   const DEFAULT_PAIRS = 3;         // level used on the first visit
   const LOOK_TIME = 1400;          // ms a mismatched pair stays visible
+  const MATCH_TIME = 900;          // ms a matched pair shows before it bursts
+  const CONFETTI_PIECES = 36;      // pieces of confetti per card
   const MIN_BAR_SEGMENTS = 6;      // room on each side of zero; grows if needed
   // ---------------------------------------------------------------------
 
@@ -185,6 +187,49 @@
     }
   }
 
+  // Dissolve a matched pair. The empty spaces stay, so other cards don't move.
+  function burst(pair) {
+    const hadFocus = pair.some((card) => card.button.matches(":focus-visible"));
+    for (const card of pair) {
+      throwConfetti(card.button.getBoundingClientRect());
+      card.button.classList.add("gone");
+    }
+    // Keep keyboard players on the board when their card disappears.
+    const next = cards.find((card) => !card.matched);
+    if (hadFocus && next) next.button.focus({ preventScroll: true });
+  }
+
+  function throwConfetti(box) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const colors = ["#ee4266", "#ffc933", "#2f86f0", "#1f8a56", "#a35bd6", "#ff8a3d"];
+    const between = (low, high) => low + Math.random() * (high - low);
+
+    for (let i = 0; i < CONFETTI_PIECES; i++) {
+      const piece = document.createElement("span");
+      const size = box.width * between(0.06, 0.12);
+      piece.className = "piece";
+      piece.style.width = `${size}px`;
+      piece.style.height = `${size * between(0.5, 1)}px`;
+      piece.style.left = `${box.left + box.width * between(0.2, 0.8)}px`;
+      piece.style.top = `${box.top + box.height * between(0.2, 0.8)}px`;
+      piece.style.background = colors[i % colors.length];
+      if (i % 3 === 0) piece.style.borderRadius = "50%";
+      $("confetti").append(piece);
+
+      // Fly outward, then drop.
+      const angle = between(0, Math.PI * 2);
+      const reach = box.width * between(0.4, 1.1);
+      const x = Math.cos(angle) * reach;
+      const y = Math.sin(angle) * reach;
+      const spin = between(-540, 540);
+      piece.animate([
+        { transform: "translate(0, 0) scale(0.4)", opacity: 1, easing: "cubic-bezier(0.1, 0.7, 0.4, 1)" },
+        { transform: `translate(${x}px, ${y}px) rotate(${spin / 2}deg)`, opacity: 1, offset: 0.4, easing: "ease-in" },
+        { transform: `translate(${x * 1.2}px, ${y + box.height}px) rotate(${spin}deg)`, opacity: 0 },
+      ], { duration: between(900, 1400), fill: "forwards" }).onfinish = () => piece.remove();
+    }
+  }
+
   function foundMatch(...pair) {
     matches++;
     for (const card of pair) {
@@ -196,13 +241,15 @@
     sounds.match();
     announce(`${pair[0].picture.name}. A match!`);
 
+    later(() => burst(pair), MATCH_TIME);
+
     if (matches === pairs) {
       later(() => {
         win.hidden = false;
         $("again").focus({ preventScroll: true });
         sounds.win();
         announce("You did it!");
-      }, 1100);
+      }, MATCH_TIME + 1000);
     }
   }
 
@@ -252,6 +299,7 @@
     matches = 0;
     misses = 0;
     win.hidden = true;
+    $("confetti").replaceChildren();
 
     const chosen = shuffle(pictures).slice(0, pairs);
     cards = shuffle([...chosen, ...chosen]).map(makeCard);
