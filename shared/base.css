@@ -1,0 +1,46 @@
+/* Colors, type and resets shared by the menu and every game */
+
+:root {
+  --sky: #bfe6f5;
+  --ink: #1d2b53;
+  --sun: #ffc933;
+  --sun-dark: #d99a00;
+  --match: #1f8a56;
+  --miss: #7a5cc7;
+  --card-back:
+    radial-gradient(circle at 50% 50%, #ff8a80 0 22%, transparent 23%) 0 0 / 34% 34%,
+    #e5484f;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--sky);
+  color: var(--ink);
+  font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Nunito,
+    "Segoe UI", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 5px solid var(--ink);
+  outline-offset: 3px;
+}
