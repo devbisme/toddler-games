@@ -5,7 +5,7 @@
   const LEVELS = [2, 3, 6, 8];     // pairs of cards in each level
   const DEFAULT_PAIRS = 3;         // level used on the first visit
   const LOOK_TIME = 1400;          // ms a mismatched pair stays visible
-  const MIN_MISS_SLOTS = 8;        // the miss bar grows past this if needed
+  const MIN_BAR_SEGMENTS = 6;      // room on each side of zero; grows if needed
   // ---------------------------------------------------------------------
 
   const $ = (id) => document.getElementById(id);
@@ -90,21 +90,25 @@
 
   // ---- Scoring bar -----------------------------------------------------
 
-  function drawBar(bar, filled, slots, animateNewest) {
-    bar.replaceChildren(...Array.from({ length: slots }, (_, i) => {
-      const slot = document.createElement("span");
-      slot.className = "slot";
-      if (i < filled) slot.classList.add("filled");
-      if (animateNewest && i === filled - 1) slot.classList.add("newest");
-      return slot;
-    }));
+  // The score is matches minus mismatches. Green segments grow to the right of
+  // the zero line and red ones to the left, so the bar gains or loses a
+  // segment at its outer end each turn. At zero only the line shows.
+  function drawScore() {
+    const score = matches - misses;
+    const room = Math.max(MIN_BAR_SEGMENTS, pairs, Math.abs(score));
+    $("bar").style.setProperty("--room", room);
+    setSegments($("bar-plus"), Math.max(0, score));
+    setSegments($("bar-minus"), Math.max(0, -score));
+    $("bar").setAttribute("aria-label", `Score: ${score}`);
   }
 
-  function drawScore(changed) {
-    drawBar($("match-bar"), matches, pairs, changed === "match");
-    drawBar($("miss-bar"), misses, Math.max(MIN_MISS_SLOTS, misses), changed === "miss");
-    $("match-count").textContent = matches;
-    $("miss-count").textContent = misses;
+  function setSegments(side, count) {
+    while (side.children.length > count) side.lastElementChild.remove();
+    while (side.children.length < count) {
+      const segment = document.createElement("span");
+      segment.className = "segment";
+      side.append(segment);
+    }
   }
 
   // ---- Cards -----------------------------------------------------------
@@ -188,7 +192,7 @@
       card.button.classList.add("matched");
       labelCard(card);
     }
-    drawScore("match");
+    drawScore();
     sounds.match();
     announce(`${pair[0].picture.name}. A match!`);
 
@@ -206,7 +210,7 @@
     misses++;
     locked = true;
     pair.forEach((card) => card.button.classList.add("missed"));
-    drawScore("miss");
+    drawScore();
     sounds.miss();
     announce(`${pair[1].picture.name}. Not a match. Try again.`);
     later(() => {

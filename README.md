@@ -12,8 +12,9 @@ JavaScript. There is no build step and nothing to install.
 ## Find the Match
 
 - The numbers at the top set how many cards are on the board: 4, 6, 12 or 16.
-- The green bar gains a segment for each match, and the purple bar gains one
-  for each mismatch.
+- The scoring bar shows matches minus mismatches. Each match adds a green
+  segment to the right of the black zero line, or removes a red one. Each
+  mismatch adds a red segment to the left, or removes a green one.
 - The speaker button turns sound on or off.
 
 ### Use your own pictures
