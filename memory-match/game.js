@@ -49,27 +49,9 @@
     win: () => play([523, 659, 784, 1047, 784, 1047]),
   };
 
-  // ---- Scoring bar -----------------------------------------------------
-
-  // The score is matches minus mismatches. Green segments grow to the right of
-  // the zero line and red ones to the left, so the bar gains or loses a
-  // segment at its outer end each turn. At zero only the line shows.
+  // The score is matches minus mismatches.
   function drawScore() {
-    const score = matches - misses;
-    const room = Math.max(MIN_BAR_SEGMENTS, pairs, Math.abs(score));
-    $("bar").style.setProperty("--room", room);
-    setSegments($("bar-plus"), Math.max(0, score));
-    setSegments($("bar-minus"), Math.max(0, -score));
-    $("bar").setAttribute("aria-label", `Score: ${score}`);
-  }
-
-  function setSegments(side, count) {
-    while (side.children.length > count) side.lastElementChild.remove();
-    while (side.children.length < count) {
-      const segment = document.createElement("span");
-      segment.className = "segment";
-      side.append(segment);
-    }
+    Kit.drawScoreBar(matches - misses, Math.max(MIN_BAR_SEGMENTS, pairs));
   }
 
   // ---- Cards -----------------------------------------------------------

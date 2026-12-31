@@ -9,6 +9,7 @@ JavaScript. There is no build step and nothing to install.
 | --- | --- | --- |
 | Find the Match | `memory-match/` | Turn over two cards at a time to find matching pictures. |
 | Follow the Path | `follow-path/` | Lead a duck along a winding path to its pond without touching the obstacles. |
+| Basket Toss | `basket-toss/` | Throw a ball into a basket, straight in or off the floor or wall. |
 
 ## Find the Match
 
@@ -45,6 +46,19 @@ Card counts and timing are set at the top of `memory-match/game.js`.
 
 Path width, bends, obstacles and scoring are set at the top of
 `follow-path/game.js`.
+
+## Basket Toss
+
+- Pick up the ball, flick it toward the basket and let go. It can go straight
+  in, or bounce off the floor or the wall first.
+- The scoring bar shows baskets minus misses, growing green to the right of the
+  black zero line or red to the left.
+- Dropping the ball or moving it slowly doesn't count as a miss.
+- The numbers at the top set the level and restart the score. Higher levels
+  have a smaller, higher basket and give less help with aiming.
+
+Basket size, height and aiming help are set at the top of
+`basket-toss/game.js`. Gravity and bounciness are in `basket-toss/physics.js`.
 
 ## Run it on your computer
 

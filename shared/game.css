@@ -1,4 +1,4 @@
-/* Page frame, toolbar, confetti and win screen used by every game */
+/* Page frame, toolbar, confetti, scoring bar and win screen shared by the games */
 
 body {
   display: flex;
@@ -136,10 +136,69 @@ body {
   from { transform: scale(0.6); opacity: 0; }
 }
 
+/* Scoring bar: red to the left of the zero line, green to the right */
+
+.score {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+}
+
+.zero {
+  flex: none;
+  width: 4px;
+  height: 44px;
+  border-radius: 2px;
+  background: #000;
+}
+
+.side {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 30px;
+}
+
+.plus { color: var(--match); }
+
+/* Reversed, so new red segments join at the left end */
+.minus {
+  flex-direction: row-reverse;
+  color: var(--miss);
+}
+
+.segment {
+  flex: none;
+  width: calc(100% / var(--room, 6));
+  border: solid #fff;
+  border-width: 0 1.5px;
+  border-radius: 7px;
+  background: currentColor;
+  animation: fill 0.35s ease-out;
+}
+
+.minus .segment { transform-origin: right; }
+.plus .segment { transform-origin: left; }
+
+@keyframes fill {
+  from { transform: scaleX(0); }
+}
+
 /* Phones held sideways */
 @media (max-height: 480px) and (orientation: landscape) {
   body { gap: 8px; }
   .tool, .level { height: 44px; }
+  .score { padding: 4px 14px; }
+  .zero { height: 32px; }
+  .side { height: 22px; }
   .again { padding: 12px 32px 16px; font-size: 1.5rem; }
   .again svg { width: 60px; }
 }

@@ -1,4 +1,5 @@
-// Pieces every game uses: saved settings, sound, level buttons and confetti.
+// Pieces every game uses: saved settings, sound, level buttons, scoring bar
+// and confetti.
 // Load this before a game's own script. It expects the #sound, #levels,
 // #confetti and #announcer elements found in each game's index.html.
 
@@ -89,6 +90,28 @@ const Kit = (() => {
     }));
   }
 
+  // ---- Scoring bar -----------------------------------------------------
+
+  // Shows a score that can go below zero. Green segments grow to the right of
+  // the zero line and red ones to the left, so the bar gains or loses a
+  // segment at its outer end each turn. At zero only the line shows.
+  // room is the fewest segments that must fit on each side.
+  function drawScoreBar(score, room = 6) {
+    $("bar").style.setProperty("--room", Math.max(room, Math.abs(score)));
+    setSegments($("bar-plus"), Math.max(0, score));
+    setSegments($("bar-minus"), Math.max(0, -score));
+    $("bar").setAttribute("aria-label", `Score: ${score}`);
+  }
+
+  function setSegments(side, count) {
+    while (side.children.length > count) side.lastElementChild.remove();
+    while (side.children.length < count) {
+      const segment = document.createElement("span");
+      segment.className = "segment";
+      side.append(segment);
+    }
+  }
+
   // ---- Confetti --------------------------------------------------------
 
   const COLORS = ["#ee4266", "#ffc933", "#2f86f0", "#1f8a56", "#a35bd6", "#ff8a3d"];
@@ -123,5 +146,5 @@ const Kit = (() => {
     }
   }
 
-  return { $, between, announce, store, play, drawLevels, confetti };
+  return { $, between, announce, store, play, drawLevels, drawScoreBar, confetti };
 })();

@@ -1,57 +1,5 @@
 /* Find the Match */
 
-/* Scoring bar: red to the left of the zero line, green to the right */
-
-.score {
-  width: 100%;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 8px 14px;
-  border-radius: 20px;
-  background: #fff;
-}
-
-.bar {
-  display: flex;
-  align-items: center;
-}
-
-.zero {
-  flex: none;
-  width: 4px;
-  height: 44px;
-  border-radius: 2px;
-  background: #000;
-}
-
-.side {
-  display: flex;
-  flex: 1 1 0;
-  min-width: 0;
-  height: 30px;
-}
-
-.plus { color: var(--match); }
-
-/* Reversed, so new red segments join at the left end */
-.minus {
-  flex-direction: row-reverse;
-  color: var(--miss);
-}
-
-.segment {
-  flex: none;
-  width: calc(100% / var(--room, 6));
-  border: solid #fff;
-  border-width: 0 1.5px;
-  border-radius: 7px;
-  background: currentColor;
-  animation: fill 0.35s ease-out;
-}
-
-.minus .segment { transform-origin: right; }
-.plus .segment { transform-origin: left; }
-
 /* Cards */
 
 .table {
@@ -144,10 +92,6 @@
   text-align: center;
 }
 
-@keyframes fill {
-  from { transform: scaleX(0); }
-}
-
 @keyframes dissolve {
   from { visibility: visible; opacity: 1; }
   to { visibility: visible; opacity: 0; transform: scale(1.25); filter: blur(8px); }
@@ -160,11 +104,4 @@
 @keyframes wobble {
   25% { transform: rotate(-4deg); }
   75% { transform: rotate(4deg); }
-}
-
-/* Phones held sideways */
-@media (max-height: 480px) and (orientation: landscape) {
-  .score { padding: 4px 14px; }
-  .zero { height: 32px; }
-  .side { height: 22px; }
 }
