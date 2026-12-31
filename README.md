@@ -8,6 +8,7 @@ JavaScript. There is no build step and nothing to install.
 | Game | Folder | How it works |
 | --- | --- | --- |
 | Find the Match | `memory-match/` | Turn over two cards at a time to find matching pictures. |
+| Follow the Path | `follow-path/` | Lead a duck along a winding path to its pond without touching the obstacles. |
 
 ## Find the Match
 
@@ -31,6 +32,20 @@ round picks pictures at random, and you need at least 8 to unlock every level.
 
 Card counts and timing are set at the top of `memory-match/game.js`.
 
+## Follow the Path
+
+- Drag the duck along the path to the pond. Every round makes a new path.
+- The score climbs from 0 to 100. Keeping to the dotted middle line earns the
+  most, the edges earn little, and going off the path earns nothing.
+- Touching an obstacle sends the duck back to the path, and the next stretch
+  earns no points. The score never goes down.
+- Letting go is fine: the duck waits there to be picked up again.
+- The numbers at the top set the level. Higher levels have a narrower path,
+  more bends and more obstacles.
+
+Path width, bends, obstacles and scoring are set at the top of
+`follow-path/game.js`.
+
 ## Run it on your computer
 
 ```
@@ -48,13 +63,13 @@ deployment**, choose **Deploy from a branch**, then select `main` and
 ### After changing CSS or JavaScript
 
 Browsers keep saved copies of these files. Raise the `?v=` number on the
-stylesheet and script links in `index.html` and `memory-match/index.html` so
-players get the new versions together.
+stylesheet and script links in every `index.html` so players get the new versions together.
 
 ## Add another game
 
 1. Create a folder for it with its own `index.html`.
-2. Link `../shared/base.css` for the shared colors and fonts, and add a link
-   back to `../`.
+2. Copy the toolbar, win screen and links from an existing game's `index.html`.
+   `shared/base.css` has the colors and fonts, `shared/game.css` the toolbar and
+   win screen, and `shared/kit.js` the sounds, level buttons and confetti.
 3. Copy the `<li>` block in the top-level `index.html` and point it at the new
    folder.

@@ -1,88 +1,5 @@
 /* Find the Match */
 
-body {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
-  padding:
-    max(12px, env(safe-area-inset-top))
-    max(12px, env(safe-area-inset-right))
-    max(12px, env(safe-area-inset-bottom))
-    max(12px, env(safe-area-inset-left));
-  touch-action: manipulation;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* Toolbar: for the grown-up, so smaller than the cards */
-
-.toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.tool,
-.level {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 0;
-  border-radius: 14px;
-  background: #fff;
-  color: var(--ink);
-}
-
-.tool svg {
-  width: 28px;
-  height: 28px;
-}
-
-.tool svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-#sound[aria-pressed="true"] .sound-off,
-#sound[aria-pressed="false"] .sound-on {
-  display: none;
-}
-
-.levels {
-  display: flex;
-  gap: 6px;
-}
-
-.level {
-  font-size: 1.25rem;
-  font-weight: 800;
-}
-
-.level[aria-pressed="true"] {
-  background: var(--ink);
-  color: #fff;
-}
-
 /* Scoring bar: red to the left of the zero line, green to the right */
 
 .score {
@@ -221,59 +138,10 @@ body {
   animation: dissolve 0.45s ease-out;
 }
 
-.confetti {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.piece {
-  position: absolute;
-  border-radius: 20%;
-}
-
 .message {
   max-width: 28ch;
   font-size: 1.3rem;
   text-align: center;
-}
-
-/* Winning */
-
-.win {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-}
-
-.again {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  padding: 24px 40px 28px;
-  border: 0;
-  border-radius: 36px;
-  background: var(--sun);
-  box-shadow: 0 8px 0 var(--sun-dark), 0 0 0 10px #fff;
-  font-size: 2rem;
-  font-weight: 800;
-  animation: arrive 0.45s ease-out;
-}
-
-.again svg {
-  width: 110px;
-  fill: #fff;
-}
-
-.again-label {
-  padding: 8px 24px;
-  border-radius: 99px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 1.4rem;
 }
 
 @keyframes fill {
@@ -294,24 +162,9 @@ body {
   75% { transform: rotate(4deg); }
 }
 
-@keyframes arrive {
-  from { transform: scale(0.6); opacity: 0; }
-}
-
 /* Phones held sideways */
 @media (max-height: 480px) and (orientation: landscape) {
-  body { gap: 8px; }
   .score { padding: 4px 14px; }
   .zero { height: 32px; }
   .side { height: 22px; }
-  .tool, .level { height: 44px; }
-  .again { padding: 12px 32px 16px; font-size: 1.5rem; }
-  .again svg { width: 60px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
 }

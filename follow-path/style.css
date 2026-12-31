@@ -1,0 +1,120 @@
+/* Follow the Path */
+
+body {
+  background: #a9d986;
+}
+
+/* Score: fills from empty to full at 100 points */
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.meter {
+  flex: 1;
+  height: 28px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #e6eaf2;
+}
+
+.meter-fill {
+  width: 0;
+  height: 100%;
+  background: var(--match);
+  transition: width 0.2s ease-out;
+}
+
+.points {
+  min-width: 3ch;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Map */
+
+.field {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  touch-action: none;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  touch-action: none;
+}
+
+.path-edge,
+.path-sand,
+.path-middle,
+.trail {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.path-edge { stroke: #cfa765; }
+.path-sand { stroke: #f8e3b4; }
+
+.path-middle {
+  stroke: #cfa765;
+  stroke-dasharray: 1 18;
+  stroke-width: 6;
+}
+
+.trail {
+  stroke: #2f86f0;
+}
+
+.water { fill: #2f86f0; }
+.ripple { fill: none; stroke: #bfe0ff; stroke-width: 4; stroke-linecap: round; }
+.lily { fill: #3c9d5d; }
+
+#duck {
+  cursor: grab;
+}
+
+#duck.hopping {
+  transition: transform 0.35s ease-out;
+}
+
+/* Bobs until the first touch, to show what to grab */
+#duck.waiting .duck-body {
+  animation: bob 0.9s ease-in-out infinite alternate;
+}
+
+.obstacle.bumped {
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes bob {
+  to { transform: scale(1.18); }
+}
+
+@keyframes shake {
+  25% { translate: -6px 0; }
+  75% { translate: 6px 0; }
+}
+
+/* Phones held sideways */
+@media (max-height: 480px) and (orientation: landscape) {
+  .score { padding: 4px 14px; }
+  .meter { height: 20px; }
+  .points { font-size: 1.3rem; }
+}

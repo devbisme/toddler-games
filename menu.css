@@ -49,6 +49,12 @@ h1 {
   gap: 12px;
 }
 
+.game-picture-single {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
 .mini {
   display: block;
   aspect-ratio: 1;
