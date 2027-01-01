@@ -50,7 +50,21 @@
 }
 
 .face-back {
+  display: grid;
+  place-items: center;
   background: var(--card-back);
+}
+
+.letter {
+  display: grid;
+  place-items: center;
+  width: 64%;
+  height: 64%;
+  border-radius: 50%;
+  background: #fff;
+  font-size: calc(var(--size, 100px) * 0.44);
+  font-weight: 800;
+  line-height: 1;
 }
 
 .face-front {

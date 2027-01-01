@@ -8,6 +8,7 @@
   const MATCH_TIME = 900;          // ms a matched pair shows before it bursts
   const CONFETTI_PIECES = 72;      // pieces of confetti per card
   const MIN_BAR_SEGMENTS = 6;      // room on each side of zero; grows if needed
+  const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; // at least one per card
   // ---------------------------------------------------------------------
 
   const { $, play, announce } = Kit;
@@ -56,7 +57,7 @@
 
   // ---- Cards -----------------------------------------------------------
 
-  function makeCard(picture, index) {
+  function makeCard(picture, letter, index) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "card";
@@ -65,6 +66,10 @@
     inner.className = "card-inner";
     const back = document.createElement("span");
     back.className = "face face-back";
+    const badge = document.createElement("span");
+    badge.className = "letter";
+    badge.textContent = letter;
+    back.append(badge);
     const front = document.createElement("span");
     front.className = "face face-front";
     const image = document.createElement("img");
@@ -75,7 +80,7 @@
     inner.append(back, front);
     button.append(inner);
 
-    const card = { button, picture, index, up: false, matched: false };
+    const card = { button, picture, letter, index, up: false, matched: false };
     labelCard(card);
 
     // Flip as soon as a finger lands: small fingers often slide before
@@ -98,7 +103,7 @@
     const state = card.matched ? `${card.picture.name}, matched`
       : card.up ? card.picture.name
       : "face down";
-    card.button.setAttribute("aria-label", `Card ${card.index + 1}: ${state}`);
+    card.button.setAttribute("aria-label", `Card ${card.index + 1}, letter ${card.letter}: ${state}`);
   }
 
   function turn(card, up) {
@@ -212,7 +217,9 @@
     $("confetti").replaceChildren();
 
     const chosen = shuffle(pictures).slice(0, pairs);
-    cards = shuffle([...chosen, ...chosen]).map(makeCard);
+    const letters = shuffle([...LETTERS]);
+    cards = shuffle([...chosen, ...chosen])
+      .map((picture, index) => makeCard(picture, letters[index], index));
     board.replaceChildren(...cards.map((card) => card.button));
     fitBoard();
     drawScore();

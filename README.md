@@ -14,6 +14,8 @@ JavaScript. There is no build step and nothing to install.
 ## Find the Match
 
 - The numbers at the top set how many cards are on the board: 4, 6, 12 or 16.
+- Each game puts a different random letter on the face-down side of every card.
+  The letters are landmarks; they don't show which cards match.
 - Matching cards dissolve in a burst of confetti, leaving their spaces empty.
 - The scoring bar shows matches minus mismatches. Each match adds a green
   segment to the right of the black zero line, or removes a red one. Each
