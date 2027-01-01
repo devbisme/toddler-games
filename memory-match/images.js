@@ -2,11 +2,21 @@
 window.MEMORY_IMAGES = [
   "apple.svg",
   "boat.svg",
+  "buzz lightyear.webp",
   "car.svg",
+  "doc.webp",
+  "dory.webp",
   "duck.svg",
   "fish.svg",
   "flower.svg",
   "heart.svg",
+  "johnny.webp",
+  "lightning mcqueen.webp",
+  "mater.webp",
+  "mr moon.webp",
+  "nemo.webp",
+  "rex.webp",
   "siren head.webp",
-  "star.svg"
+  "star.svg",
+  "woody.webp"
 ];
