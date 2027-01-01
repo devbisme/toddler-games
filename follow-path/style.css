@@ -1,7 +1,7 @@
 /* Follow the Path */
 
 body {
-  background: #a9d986;
+  background: #e9a961;
 }
 
 /* Map */
@@ -23,7 +23,7 @@ body {
 }
 
 .path-edge,
-.path-sand,
+.path-road,
 .path-middle,
 .trail {
   fill: none;
@@ -31,33 +31,29 @@ body {
   stroke-linejoin: round;
 }
 
-.path-edge { stroke: #cfa765; }
-.path-sand { stroke: #f8e3b4; }
+.path-edge { stroke: #5c6068; }
+.path-road { stroke: #8f949c; }
 
 .path-middle {
-  stroke: #cfa765;
-  stroke-dasharray: 1 18;
-  stroke-width: 6;
+  stroke: #ffe08a;
+  stroke-dasharray: 12 16;
+  stroke-width: 4;
 }
 
 .trail {
   stroke: #2f86f0;
 }
 
-.water { fill: #2f86f0; }
-.ripple { fill: none; stroke: #bfe0ff; stroke-width: 4; stroke-linecap: round; }
-.lily { fill: #3c9d5d; }
-
-#duck {
+#truck {
   cursor: grab;
 }
 
-#duck.hopping {
+#truck.hopping {
   transition: transform 0.35s ease-out;
 }
 
 /* Bobs until the first touch, to show what to grab */
-#duck.waiting .duck-body {
+#truck.waiting .truck-body {
   animation: bob 0.9s ease-in-out infinite alternate;
 }
 

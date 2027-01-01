@@ -8,7 +8,7 @@ JavaScript. There is no build step and nothing to install.
 | Game | Folder | How it works |
 | --- | --- | --- |
 | Find the Match | `memory-match/` | Turn over two cards at a time to find matching pictures. |
-| Follow the Path | `follow-path/` | Lead a duck along a winding path to its pond without touching the obstacles. |
+| Follow the Path | `follow-path/` | Drive a tow truck along a winding desert road to the garage without touching the obstacles. |
 | Basket Toss | `basket-toss/` | Throw a ball into a basket, straight in or off the floor or wall. |
 | Bubble Pop | `bubble-pop/` | Tap floating bubbles to pop as many as you can before time runs out. |
 
@@ -38,12 +38,12 @@ Card counts and timing are set at the top of `memory-match/game.js`.
 
 ## Follow the Path
 
-- Drag the duck along the path to the pond. Every round makes a new path.
-- The score climbs from 0 to 100. Keeping to the dotted middle line earns the
+- Drag the tow truck along the road to the garage. Every round makes a new road.
+- The score climbs from 0 to 100. Keeping to the dashed middle line earns the
   most, the edges earn little, and going off the path earns nothing.
-- Touching an obstacle sends the duck back to the path, and the next stretch
+- Touching an obstacle sends the truck back to the road, and the next stretch
   earns no points. The score never goes down.
-- Letting go is fine: the duck waits there to be picked up again.
+- Letting go is fine: the truck waits there to be picked up again.
 - The numbers at the top set the level. Higher levels have a narrower path,
   more bends and more obstacles.
 

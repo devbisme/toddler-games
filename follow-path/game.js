@@ -13,22 +13,22 @@
   // ---------------------------------------------------------------------
 
   const POINTS = 100;              // the path is cut into 100 steps worth a point each
-  const OBSTACLE_KINDS = ["rock", "tree", "mushroom", "cactus"];
+  const OBSTACLE_KINDS = ["rock", "saguaro", "tumbleweed", "rock-flat", "prickly-pear"];
   const SCALE_NOTES = [262, 294, 330, 392, 440, 523, 587, 659, 784, 880];
 
   const { $, between, play, announce } = Kit;
   const store = Kit.store("follow-path");
   const map = $("map");
   const field = $("field");
-  const duck = $("duck");
+  const truck = $("truck");
 
   let level = LEVELS[Number(store.load("level"))] ? Number(store.load("level")) : 0;
   let world = null;                // the current map; see buildWorld
-  let position = { x: 0, y: 0 };   // where the duck is
+  let position = { x: 0, y: 0 };   // where the truck is
   let reached = 0;                 // furthest step along the path
   let score = 0;
   let noPointsUntil = 0;           // steps up to here earn nothing after a bump
-  let pointer = null;              // id of the finger holding the duck
+  let pointer = null;              // id of the finger holding the truck
   let hopping = false;
   let finished = false;
   let trail = null;                // the blue line being drawn
@@ -172,19 +172,15 @@
     map.setAttribute("viewBox", `0 0 ${width} ${height}`);
 
     const line = toPathData(curve);
-    const pond = steps[POINTS];
-    const water = svg("g", { transform: `translate(${pond.x} ${pond.y}) scale(${pathWidth / 60})` });
-    water.append(
-      svg("ellipse", { class: "water", rx: 50, ry: 42 }),
-      svg("path", { class: "ripple", d: "M-30-12q8-7 16 0t16 0M-4 20q8-7 16 0t16 0" }),
-      svg("ellipse", { class: "lily", cx: -24, cy: 14, rx: 11, ry: 8 }),
-      svg("ellipse", { class: "lily", cx: 26, cy: -16, rx: 10, ry: 7 }),
-    );
+    const end = steps[POINTS];
+    const garage = svg("use", {
+      href: "#garage", transform: `translate(${end.x} ${end.y}) scale(${pathWidth / 60})`,
+    });
     $("ground").replaceChildren(
       svg("path", { class: "path-edge", d: line, "stroke-width": pathWidth }),
-      svg("path", { class: "path-sand", d: line, "stroke-width": pathWidth - 8 }),
+      svg("path", { class: "path-road", d: line, "stroke-width": pathWidth - 8 }),
       svg("path", { class: "path-middle", d: line }),
-      water,
+      garage,
     );
 
     let kind = Math.floor(Math.random() * OBSTACLE_KINDS.length);
@@ -215,15 +211,15 @@
     return Math.min(1, Math.max(0, (1 - share) / (1 - PERFECT_ZONE)));
   }
 
-  // ---- Moving the duck -------------------------------------------------
+  // ---- Moving the truck -------------------------------------------------
 
-  function placeDuck(point) {
+  function placeTruck(point) {
     const dx = point.x - position.x;
     if (Math.abs(dx) > 0.5) {
-      $("duck-turn").setAttribute("transform", dx > 0 ? "scale(-1 1)" : "scale(1 1)");
+      $("truck-turn").setAttribute("transform", dx > 0 ? "scale(-1 1)" : "scale(1 1)");
     }
     position = { x: point.x, y: point.y };
-    duck.style.transform =
+    truck.style.transform =
       `translate(${point.x}px, ${point.y}px) scale(${world.pathWidth / 78})`;
   }
 
@@ -237,16 +233,16 @@
     trail.element.setAttribute("d", toPathData(trail.points));
   }
 
-  // Send the duck back to the furthest point it has reached on the path.
+  // Send the truck back to the furthest point it has reached on the path.
   function hopBack() {
     pointer = null;
     trail = null;
     hopping = true;
-    duck.classList.add("hopping");
-    placeDuck(world.steps[reached]);
+    truck.classList.add("hopping");
+    placeTruck(world.steps[reached]);
     later(() => {
       hopping = false;
-      duck.classList.remove("hopping");
+      truck.classList.remove("hopping");
     }, 380);
   }
 
@@ -263,8 +259,8 @@
   function finish() {
     finished = true;
     pointer = null;
-    duck.classList.add("hopping");
-    placeDuck(world.steps[POINTS]);
+    truck.classList.add("hopping");
+    placeTruck(world.steps[POINTS]);
     const box = $("ground").lastElementChild.getBoundingClientRect();
     Kit.confetti(box, CONFETTI_PIECES);
     play([523, 659, 784, 1047, 784, 1047]);
@@ -275,7 +271,7 @@
     }, 1500);
   }
 
-  // Move one small step. Returns false when the duck stops following.
+  // Move one small step. Returns false when the truck stops following.
   function step(point) {
     const { steps, total, obstacles, half, pathWidth } = world;
     const hit = obstacles.find((spot) => distance(spot, point) < spot.r);
@@ -300,7 +296,7 @@
       return false;
     }
 
-    placeDuck(point);
+    placeTruck(point);
     extendTrail(point);
     if (nearest > reached) {
       const before = Math.floor(score / 10);
@@ -340,7 +336,7 @@
     return point.matrixTransform(map.getScreenCTM().inverse());
   }
 
-  // A pressed finger picks up the duck by touching it or sliding onto it.
+  // A pressed finger picks up the truck by touching it or sliding onto it.
   // Other fingers, or a resting palm, are ignored.
   function follow(event) {
     if (!world || finished || hopping || !(event.buttons & 1)) return;
@@ -348,7 +344,7 @@
     if (pointer === null) {
       if (distance(point, position) > world.pathWidth * 0.75) return;
       pointer = event.pointerId;
-      duck.classList.remove("waiting");
+      truck.classList.remove("waiting");
     }
     if (event.pointerId === pointer) moveTo(point);
   }
@@ -356,7 +352,7 @@
   function release(event) {
     if (event.pointerId !== pointer) return;
     pointer = null;
-    // Let go off the path? Put the duck back on it.
+    // Let go off the path? Put the truck back on it.
     if (distance(position, world.steps[reached]) > world.half) hopBack();
   }
 
@@ -371,7 +367,7 @@
     }[event.key];
     if (!move || !world || finished || hopping) return;
     event.preventDefault();
-    duck.classList.remove("waiting");
+    truck.classList.remove("waiting");
     const reach = world.pathWidth * 0.15;
     moveTo({ x: position.x + move[0] * reach, y: position.y + move[1] * reach });
   });
@@ -393,12 +389,12 @@
 
     world = buildWorld();
     drawWorld();
-    duck.classList.remove("hopping");
-    duck.classList.add("waiting");
+    truck.classList.remove("hopping");
+    truck.classList.add("waiting");
     position = world.steps[0];
     const ahead = world.steps[8].x > position.x;
-    $("duck-turn").setAttribute("transform", ahead ? "scale(-1 1)" : "scale(1 1)");
-    placeDuck(position);
+    $("truck-turn").setAttribute("transform", ahead ? "scale(-1 1)" : "scale(1 1)");
+    placeTruck(position);
     drawScore();
   }
 

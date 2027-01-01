@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#a9d986">
+  <meta name="theme-color" content="#e9a961">
   <title>Follow the Path</title>
   <link rel="icon" href="thumbnail.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../shared/base.css?v=12">
-  <link rel="stylesheet" href="../shared/game.css?v=12">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="../shared/base.css?v=13">
+  <link rel="stylesheet" href="../shared/game.css?v=13">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
   <header class="toolbar">
@@ -32,37 +32,55 @@
 
   <main class="field" id="field">
     <h1 class="visually-hidden">Follow the Path</h1>
-    <svg class="map" id="map" aria-label="Lead the duck along the path to the pond">
+    <svg class="map" id="map" aria-label="Drive the tow truck along the road to the garage">
       <defs>
         <!-- Each obstacle fills a circle of radius 50 -->
         <g id="rock">
-          <path d="M-46 24q-4-30 16-46 22-18 44-4 30 12 32 46-4 20-46 20t-46-16z" fill="#8d99ae"/>
-          <path d="M-32 2q8-20 28-22" fill="none" stroke="#c5cedd" stroke-width="8" stroke-linecap="round"/>
+          <image href="rock-1.png" x="-54" y="-54" width="108" height="108"/>
         </g>
-        <g id="tree">
-          <rect x="-9" y="8" width="18" height="40" rx="6" fill="#8c4a1f"/>
-          <g fill="#2f8f4e"><circle cx="-20" cy="-2" r="24"/><circle cx="20" cy="-2" r="24"/><circle cy="-22" r="27"/></g>
-          <g fill="#e5484f"><circle cx="-20" cy="-4" r="6"/><circle cx="6" cy="-26" r="6"/><circle cx="22" cy="2" r="6"/></g>
+        <g id="rock-flat">
+          <image href="rock-2.png" x="-54" y="-54" width="108" height="108"/>
         </g>
-        <g id="mushroom">
-          <path d="M-15 4h30l5 34q-20 12-40 0z" fill="#fff3dc"/>
-          <path d="M-46 8q2-50 46-50t46 50q-46 14-92 0z" fill="#e5484f"/>
-          <g fill="#fff"><circle cx="-22" cy="-10" r="8"/><circle cx="4" cy="-24" r="9"/><circle cx="26" cy="-6" r="7"/></g>
+        <g id="saguaro">
+          <ellipse cy="44" rx="30" ry="6" fill="#7a4516" fill-opacity=".35"/>
+          <path d="M0 42V-34M0 18h-16q-10 0-10-10V-8M0 6h16q10 0 10-10v-16" fill="none" stroke="#2c7a48" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-3 40V-34M3 40V-34M-26 6V-8M26-6v-14" fill="none" stroke="#5bb377" stroke-width="2.500" stroke-linecap="round"/>
+          <circle cy="-43" r="5" fill="#ee4266"/>
         </g>
-        <g id="cactus">
-          <path d="M-32-14v14q0 12 12 12h40q12 0 12-12v-22M0-34v64" fill="none" stroke="#3c9d5d" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M-28 28h56l-8 20h-40z" fill="#d9743a"/>
+        <g id="tumbleweed">
+          <ellipse cy="42" rx="38" ry="7" fill="#7a4516" fill-opacity=".35"/>
+          <circle r="40" fill="#a87436" fill-opacity=".55"/>
+          <g fill="none" stroke-linecap="round">
+            <path d="M-28 -27Q17 -41 41 1M30 -16Q41 6 30 28M27 -20Q38 3 22 21M-26 -13Q-24 -44 3 -30M4 -39Q30 -27 28 -0M28 29Q5 27 -12 27M30 -3Q14 35 -33 25M-18 -37Q16 -49 33 -18M25 -20Q25 4 15 24M33 14Q13 40 -13 23M-21 33Q-30 5 -26 -21M-27 3Q-11 -19 25 -33M-0 -26Q31 -9 22 32M-24 -13Q-23 -46 4 -29M13 39Q-24 21 -36 -20M-24 30Q-44 -5 -12 -25M8 -25Q24 0 11 40M-22 34Q-50 -4 -12 -29M-30 -9Q-10 -21 12 -26M25 34Q-11 20 -28 -3" stroke="#6e431a" stroke-width="3"/>
+            <path d="M29 -2Q24 33 -10 23M14 -26Q51 -6 14 16M38 8Q16 42 -13 19M36 -12Q25 25 -7 21M16 22Q-32 43 -29 -10M18 -24Q40 20 -8 30M-29 4Q-26 -22 -1 -23M34 -3Q9 31 -28 15M32 20Q6 33 -23 32M8 -35Q46 -6 16 31M-17 20Q-44 -14 -3 -31M-15 -39Q18 -36 34 -9M26 2Q16 33 -19 30M16 -35Q42 -1 13 25M-2 -28Q46 -19 25 30M-16 -39Q32 -21 22 23M21 36Q-30 32 -28 -13M-5 -24Q34 -22 31 22M-17 -30Q17 -39 37 -9M-4 -23Q18 -38 26 -15" stroke="#9a6526" stroke-width="2.500"/>
+            <path d="M6 30Q-29 21 -11 -7M2 16Q-13 24 -20 9M9 24Q-11 39 -18 15M-33 -21Q-7 -33 7 -10M-3 15Q-29 15 -33 -17M14 3Q8 31 -21 19M-32 -18Q14 -44 24 2M-10 -13Q8 -38 27 -13M29 -8Q22 44 -18 14M29 0Q20 16 6 30M-16 -17Q15 -24 24 7M-6 23Q-50 -3 -5 -41M-34 -23Q-5 -34 16 -21M-11 24Q-35 -9 1 -21M18 18Q-13 44 -20 4M13 -25Q45 -23 20 3" stroke="#dcb06a" stroke-width="2"/>
+          </g>
+        </g>
+        <g id="prickly-pear">
+          <ellipse cy="40" rx="36" ry="7" fill="#7a4516" fill-opacity=".35"/>
+          <g fill="#3c9d5d" stroke="#2c7a48" stroke-width="3"><ellipse cy="18" rx="20" ry="24"/><ellipse cx="-22" cy="-14" rx="14" ry="20" transform="rotate(-25 -22 -14)"/><ellipse cx="21" cy="-16" rx="15" ry="21" transform="rotate(22 21 -16)"/></g>
+          <path d="M-7 8v4M7 8v4M0 20v4M-8 28v4M8 28v4M-26-20v4M-18-10v4M18-24v4M27-16v4M19-8v4" stroke="#e9f5d8" stroke-width="2.500" stroke-linecap="round"/>
+          <g fill="#ee4266"><circle cx="-31" cy="-33" r="5"/><circle cx="30" cy="-37" r="5"/><circle cx="18" cy="-38" r="4"/></g>
+        </g>
+        <g id="garage">
+          <path d="M-58-30 0-54 58-30v8H-58z" fill="#b5392f"/>
+          <path d="M-52-24H52V40H-52z" fill="#f0e2c4"/>
+          <path d="M-42-12H42V40H-42z" fill="#3a3f4b"/>
+          <path d="M-42 28H42V40H-42z" fill="#5b606b"/>
+          <path d="M-42-12H42v10H-42z" fill="#c9ced6"/>
+          <path d="M-42-7H42M-42-2H42" stroke="#8b929e" stroke-width="2"/>
+          <path d="M-34 6v10M-27 6v10M-20 6v10" stroke="#c9ced6" stroke-width="3" stroke-linecap="round"/>
+          <path d="M18 24h20v8H18zM22 18h12v6H22z" fill="#d92d2d"/>
+          <circle cy="-33" r="13" fill="#ffc933" stroke="#1d2b53" stroke-width="2"/>
+          <path d="M-5-28 4-37" stroke="#1d2b53" stroke-width="4.500" stroke-linecap="round"/>
+          <circle cx="5" cy="-38" r="4.500" fill="#1d2b53"/><path d="M5-38l5-5" stroke="#ffc933" stroke-width="3.500"/>
+          <g fill="none" stroke="#2b2e36" stroke-width="6"><ellipse cx="45" cy="35" rx="9" ry="3"/><ellipse cx="45" cy="28" rx="9" ry="3"/><ellipse cx="45" cy="21" rx="9" ry="3"/></g>
         </g>
       </defs>
       <g id="ground"></g>
       <g id="obstacles"></g>
-      <g id="duck"><g class="duck-body"><g id="duck-turn">
-        <path d="M-24-14-44-9q4 10 22 9z" fill="#f47b20"/>
-        <path d="M-26 12q12-10 34-7 20 2 36-13 2 44-36 44-34 0-34-24z" fill="#ffd84d" stroke="#d99a00" stroke-width="2.500"/>
-        <circle cx="-10" cy="-15" r="21" fill="#ffd84d" stroke="#d99a00" stroke-width="2.500"/>
-        <path d="M-22 4q16 12 30 2l6 10h-34z" fill="#ffd84d"/>
-        <path d="M0 14q14 14 28-2-2 18-15 18-11 0-13-16z" fill="#f2b400"/>
-        <circle cx="-16" cy="-20" r="4" fill="#1d2b53"/>
+      <g id="truck"><g class="truck-body"><g id="truck-turn">
+        <image href="mater.png" x="-48" y="-38" width="96" height="71.2"/>
       </g></g></g>
     </svg>
     <div class="win" id="win" hidden>
@@ -77,7 +95,7 @@
   <div class="confetti" id="confetti" aria-hidden="true"></div>
   <p class="visually-hidden" id="announcer" aria-live="polite"></p>
 
-  <script src="../shared/kit.js?v=12"></script>
-  <script src="game.js?v=12"></script>
+  <script src="../shared/kit.js?v=13"></script>
+  <script src="game.js?v=13"></script>
 </body>
 </html>
