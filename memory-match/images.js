@@ -7,5 +7,6 @@ window.MEMORY_IMAGES = [
   "fish.svg",
   "flower.svg",
   "heart.svg",
+  "siren head.webp",
   "star.svg"
 ];
