@@ -192,11 +192,46 @@ body {
   from { transform: scaleX(0); }
 }
 
+/* Score row with a meter and a number, instead of the scoring bar */
+
+.metered {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+}
+
+.meter {
+  flex: 1;
+  height: 28px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #e6eaf2;
+}
+
+.meter-fill {
+  width: 0;
+  height: 100%;
+  background: var(--match);
+  transition: width 0.2s ease-out;
+}
+
+.points {
+  min-width: 3ch;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Phones held sideways */
 @media (max-height: 480px) and (orientation: landscape) {
   body { gap: 8px; }
   .tool, .level { height: 44px; }
   .score { padding: 4px 14px; }
+  .meter { height: 20px; }
+  .points { font-size: 1.3rem; }
   .zero { height: 32px; }
   .side { height: 22px; }
   .again { padding: 12px 32px 16px; font-size: 1.5rem; }

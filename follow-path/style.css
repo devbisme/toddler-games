@@ -4,44 +4,6 @@ body {
   background: #a9d986;
 }
 
-/* Score: fills from empty to full at 100 points */
-
-.score {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 10px 16px;
-  border-radius: 20px;
-  background: #fff;
-}
-
-.meter {
-  flex: 1;
-  height: 28px;
-  overflow: hidden;
-  border-radius: 14px;
-  background: #e6eaf2;
-}
-
-.meter-fill {
-  width: 0;
-  height: 100%;
-  background: var(--match);
-  transition: width 0.2s ease-out;
-}
-
-.points {
-  min-width: 3ch;
-  font-size: 1.7rem;
-  font-weight: 800;
-  line-height: 1;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
 /* Map */
 
 .field {
@@ -110,11 +72,4 @@ body {
 @keyframes shake {
   25% { translate: -6px 0; }
   75% { translate: 6px 0; }
-}
-
-/* Phones held sideways */
-@media (max-height: 480px) and (orientation: landscape) {
-  .score { padding: 4px 14px; }
-  .meter { height: 20px; }
-  .points { font-size: 1.3rem; }
 }

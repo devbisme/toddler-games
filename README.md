@@ -10,6 +10,7 @@ JavaScript. There is no build step and nothing to install.
 | Find the Match | `memory-match/` | Turn over two cards at a time to find matching pictures. |
 | Follow the Path | `follow-path/` | Lead a duck along a winding path to its pond without touching the obstacles. |
 | Basket Toss | `basket-toss/` | Throw a ball into a basket, straight in or off the floor or wall. |
+| Bubble Pop | `bubble-pop/` | Tap floating bubbles to pop as many as you can before time runs out. |
 
 ## Find the Match
 
@@ -61,6 +62,18 @@ Path width, bends, obstacles and scoring are set at the top of
 
 Basket size, height and aiming help are set at the top of
 `basket-toss/game.js`. Gravity and bounciness are in `basket-toss/physics.js`.
+
+## Bubble Pop
+
+- Tap a bubble to pop it. A near miss still counts.
+- The yellow bar shows the time left, and the number counts the pops. The clock
+  starts at the first pop.
+- Bubbles that float away cost nothing. More always come.
+- The numbers at the top set the level and start a new round. Higher levels
+  have smaller, faster bubbles.
+
+Round time and bubble size, speed and count are set at the top of
+`bubble-pop/game.js`.
 
 ## Run it on your computer
 

@@ -1,0 +1,64 @@
+/* Bubble Pop */
+
+/* Bubbles drift up behind these */
+.toolbar,
+.score {
+  position: relative;
+  z-index: 1;
+}
+
+/* The bar shows the time left */
+.meter-fill {
+  background: var(--sun);
+}
+
+.field {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  touch-action: none;
+}
+
+.bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  touch-action: none;
+}
+
+.bubble span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 4px solid var(--tint);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 32% 27%, #fff 0 9%, transparent 17%),
+    radial-gradient(circle at 50% 50%, #ffffffb3 30%, transparent 72%),
+    var(--tint);
+}
+
+.bubble.popped {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bubble.popped span {
+  animation: burst 0.2s ease-out;
+}
+
+.bubble.popped {
+  animation: fade 0.2s ease-out;
+}
+
+@keyframes burst {
+  to { transform: scale(1.35); }
+}
+
+@keyframes fade {
+  from { opacity: 1; }
+}
